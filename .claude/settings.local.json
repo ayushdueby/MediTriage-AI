@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:8080/actuator/health)",
+      "Bash(mongosh --quiet --eval \"db.runCommand\\({connectionStatus: 1}\\)\")",
+      "Bash(pkill -f \"spring-boot:run\")",
+      "Bash(mvn spring-boot:run)",
+      "Bash(echo \"Restarted. PID: $!\")",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(echo \"Restarting backend PID: $!\")",
+      "Bash(curl -s http://localhost:8080/api/triage/history)",
+      "Bash(python3 -m json.tool)",
+      "Bash(tail -20 /tmp/backend.log)",
+      "Bash(echo \"Backend PID: $!\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d[0] if d else {}, indent=2\\)\\)\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d[0]['createdAt'] if d else 'empty'\\)\")",
+      "Bash(echo \"PID: $!\")",
+      "Bash(python3 -c \"import sys,json; models=json.load\\(sys.stdin\\)['data']; [print\\(m['id']\\) for m in sorted\\(models, key=lambda x: x['id']\\) if 'llama' in m['id'].lower\\(\\) or 'mixtral' in m['id'].lower\\(\\) or 'gemma' in m['id'].lower\\(\\)]\")",
+      "Bash(pkill -f \"spring-boot:run\" 2>/dev/null; sleep 1 && mvn spring-boot:run > /tmp/backend.log 2>&1 & *)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('Status:', d['status']\\)\")",
+      "Bash(curl -s -X POST http://localhost:8080/api/triage/analyze -H 'Content-Type: application/json' -d '{\"symptoms\":\"chest pain, shortness of breath, dizziness for the past 2 hours\",\"latitude\":28.6139,\"longitude\":77.2090}')",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f'Severity: {d[\\\\\"severity\\\\\"]} \\({d[\\\\\"severityScore\\\\\"]}/10\\)\\\\nSpecialty: {d[\\\\\"recommendedSpecialty\\\\\"]}\\\\nUrgency: {d[\\\\\"urgencyMessage\\\\\"]}\\\\nRed Flags: {d[\\\\\"redFlags\\\\\"]}'\\)\")",
+      "Bash(npm run *)",
+      "Bash(npx cap *)",
+      "Bash(python3 -c \"from PIL import Image; print\\('PIL available'\\)\")",
+      "Bash(pip3 install *)",
+      "Bash(python3 -c \"from PIL import Image; print\\('PIL ready'\\)\")"
+    ]
+  }
+}
